@@ -57,37 +57,64 @@ $("btnStar").onclick = () => Bookmarks.toggle(Tabs.cur);
 $("zoomChip").onclick = () => App.zoom(0);
 $("failRetry").onclick = () => { const t = Tabs.cur; if (t) Tabs.load(t, t.error && t.error.url || t.url); };
 
-/* Adresszeile mit Vorschlägen aus Lesezeichen und Verlauf */
-const Suggest = {
-  items: [], sel: -1,
-  update() {
-    const q = $("addr").value.trim(), box = $("suggest");
-    if (!q) return this.hide();
-    const url = toUrl(q), isLink = !url.startsWith(ENGINES[Opt.o.suche].url);
-    const bm = Bookmarks.all().filter(b => (b.url + " " + b.title).toLowerCase().includes(q.toLowerCase())).slice(0, 3).map(b => ({ k: "★", url: b.url, title: b.title }));
-    const hi = History.ranked(q).filter(h => !bm.some(b => b.url === h.url)).slice(0, 6 - bm.length).map(h => ({ k: "🕘", url: h.url, title: h.title }));
-    this.items = [isLink ? { k: "↗", url, title: q, go: true } : { k: "🔍", url, title: q + " – mit " + ENGINES[Opt.o.suche].name + " suchen", go: true }, ...bm, ...hi];
-    this.sel = 0;
-    box.innerHTML = this.items.map((x, i) => '<div class="sg' + (i === this.sel ? " on" : "") + '" data-i="' + i + '"><span class="k">' + x.k + '</span><span class="t">' + esc(x.title) + "</span>" + (x.go ? "" : '<span class="u">' + esc(x.url) + "</span>") + "</div>").join("");
-    box.hidden = false;
-  },
-  move(d) { if (!this.items.length) return; this.sel = (this.sel + d + this.items.length) % this.items.length; $("suggest").querySelectorAll(".sg").forEach((el, i) => el.classList.toggle("on", i === this.sel)); const x = this.items[this.sel]; if (x && !x.go) $("addr").value = x.url; },
-  hide() { $("suggest").hidden = true; this.items = []; this.sel = -1; }
-};
-$("addr").addEventListener("input", () => Suggest.update());
+/* ================= Vorschläge: Suchvorschläge der Suchmaschine, Lesezeichen und Verlauf =================
+   für die Adresszeile und das Suchfeld der Startseite. Suchvorschläge holt der HUB (hubWeb.suggest, ab 2.9.0). */
+function Suggester(input, box, opts = {}) {
+  const S = { items: [], sel: -1, seq: 0, typed: "" };
+  const row = (x, i) => '<div class="sg' + (i === S.sel ? " on" : "") + '" data-i="' + i + '"><span class="k">' + x.k + '</span><span class="t">' + (x.html || esc(x.title)) + "</span>" + (x.u ? '<span class="u">' + esc(x.u) + "</span>" : "") + "</div>";
+  const draw = () => { if (!S.items.length) return S.hide(); box.innerHTML = S.items.map(row).join(""); box.hidden = false; };
+  // Treffer fett: der getippte Anfang normal, der Rest fett (wie in Chrome)
+  const mark = (q, t) => t.toLowerCase().startsWith(q.toLowerCase()) ? esc(t.slice(0, q.length)) + "<b>" + esc(t.slice(q.length)) + "</b>" : esc(t);
+  S.update = () => {
+    const q = input.value.trim(); S.typed = input.value;
+    if (!q) return S.hide();
+    const eng = ENGINES[Opt.o.suche], url = toUrl(q), isLink = !url.startsWith(eng.url);
+    const bm = opts.local === false ? [] : Bookmarks.all().filter(b => (b.url + " " + b.title).toLowerCase().includes(q.toLowerCase())).slice(0, 3).map(b => ({ k: "★", url: b.url, title: b.title, u: hostOf(b.url) }));
+    const hi = opts.local === false ? [] : History.ranked(q).filter(h => !bm.some(b => b.url === h.url)).slice(0, 4 - bm.length).map(h => ({ k: "🕘", url: h.url, title: h.title || h.url, u: hostOf(h.url) }));
+    const first = isLink ? { k: "↗", url, title: q, u: "öffnen", go: true } : { k: "🔍", url, title: q, u: eng.name + " – Suche", go: true };
+    const keep = (S.items.filter(x => x.web && x.title.toLowerCase().startsWith(q.toLowerCase()) && x.title.toLowerCase() !== q.toLowerCase())).slice(0, 5);
+    S.items = [first, ...keep, ...bm, ...hi]; S.sel = 0; draw();
+    // Suchvorschläge der Suchmaschine (Einstellung „Suchvorschläge“)
+    if (!HubWeb || !HubWeb.suggest || Opt.o.vorschlaege === "aus" || isLink && /^https?:|^\S+\.\S+$/.test(q)) return;
+    const my = ++S.seq;
+    clearTimeout(S.t);
+    S.t = setTimeout(async () => {
+      let list = [];
+      try { list = await HubWeb.suggest(Opt.o.suche, q); } catch (e) { return; }
+      if (my !== S.seq || input.value.trim() !== q || document.activeElement !== input) return;
+      const web = list.filter(w => w && w.toLowerCase() !== q.toLowerCase()).slice(0, 6).map(w => ({ k: "🔍", url: eng.url + encodeURIComponent(w), title: w, html: mark(q, w), web: true }));
+      S.items = [first, ...web, ...bm, ...hi]; if (S.sel >= S.items.length) S.sel = 0; draw();
+    }, 110);
+  };
+  S.move = d => {
+    if (!S.items.length) return;
+    S.sel = (S.sel + d + S.items.length) % S.items.length;
+    box.querySelectorAll(".sg").forEach((el, i) => el.classList.toggle("on", i === S.sel));
+    const x = S.items[S.sel]; input.value = !x || x.go ? S.typed : x.web ? x.title : x.url;
+  };
+  S.hide = () => { box.hidden = true; S.items = []; S.sel = -1; S.seq++; };
+  S.pick = () => { const x = S.sel >= 0 ? S.items[S.sel] : null; S.hide(); return x && !x.go ? x.url : input.value; };
+  input.addEventListener("input", () => S.update());
+  input.addEventListener("blur", () => setTimeout(() => S.hide(), 150));
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (box.hidden) S.update(); else S.move(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); S.move(-1); }
+    else if (e.key === "Escape" && !box.hidden) { e.preventDefault(); e.stopPropagation(); input.value = S.typed; S.hide(); }
+  });
+  box.addEventListener("mousedown", e => { const el = e.target.closest(".sg"); if (!el) return; e.preventDefault(); const x = S.items[+el.dataset.i]; S.hide(); input.blur(); if (opts.go) opts.go(x.url); });
+  return S;
+}
+const Suggest = Suggester($("addr"), $("suggest"), { go: url => Tabs.go(url) });
+const StSuggest = Suggester($("stInput"), $("stSuggest"), { go: url => { $("stInput").value = ""; Tabs.go(url); } });
 $("addr").addEventListener("focus", () => setTimeout(() => $("addr").select(), 0));
-$("addr").addEventListener("blur", () => setTimeout(() => { Suggest.hide(); App.syncBar(); }, 150));
+$("addr").addEventListener("blur", () => setTimeout(() => App.syncBar(), 160));
 $("addr").addEventListener("keydown", e => {
-  if (e.key === "ArrowDown") { e.preventDefault(); Suggest.move(1); }
-  else if (e.key === "ArrowUp") { e.preventDefault(); Suggest.move(-1); }
-  else if (e.key === "Escape") { Suggest.hide(); $("addr").value = Tabs.cur ? Tabs.cur.url : ""; $("addr").blur(); if (Tabs.cur && Tabs.cur.el) Tabs.cur.el.focus(); }
+  if (e.key === "Escape" && !e.defaultPrevented) { $("addr").value = Tabs.cur ? Tabs.cur.url : ""; $("addr").blur(); if (Tabs.cur && Tabs.cur.el) Tabs.cur.el.focus(); }
 });
-$("suggest").addEventListener("mousedown", e => { const el = e.target.closest(".sg"); if (!el) return; e.preventDefault(); const x = Suggest.items[+el.dataset.i]; Suggest.hide(); $("addr").blur(); Tabs.go(x.url); });
 $("omni").addEventListener("submit", e => {
   e.preventDefault();
-  const x = Suggest.sel >= 0 ? Suggest.items[Suggest.sel] : null, v = $("addr").value;
-  Suggest.hide(); $("addr").blur();
-  Tabs.go(x ? x.url : v);
+  const v = Suggest.pick(); $("addr").blur();
+  Tabs.go(v);
 });
 
 /* ================= Suchen auf der Seite ================= */
@@ -254,7 +281,7 @@ const Start = {
     const q = this.quick(); q.push({ url: toUrl(r[1]), title: r[0].trim() || hostOf(toUrl(r[1])) }); prefs.set("quick", q); this.render();
   }
 };
-$("stSearch").addEventListener("submit", e => { e.preventDefault(); const v = $("stInput").value; $("stInput").value = ""; Tabs.go(v); });
+$("stSearch").addEventListener("submit", e => { e.preventDefault(); const v = StSuggest.pick(); $("stInput").value = ""; Tabs.go(v); });
 $("stApps").addEventListener("click", e => { const b = e.target.closest("[data-app]"); if (b && HubNav) HubNav.open(b.dataset.app); });
 $("stQuick").addEventListener("click", e => {
   const x = e.target.closest("[data-x]");

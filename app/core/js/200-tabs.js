@@ -30,9 +30,11 @@ const Tabs = {
     const on = (ev, fn) => wv.addEventListener(ev, e => { try { fn(e); } catch (er) { console.error(er); } });
     on("dom-ready", () => { if (!t.ready) { t.ready = true; t.guest = wv.getWebContentsId(); if (t.zoom) wv.setZoomLevel(t.zoom); } this.nav(t); });
     on("did-start-loading", () => { t.loading = true; t.error = null; this.changed(t); });
-    on("did-stop-loading", () => { t.loading = false; try { const ti = wv.getTitle(); if (ti && !/^https?:\/\//.test(ti)) t.title = ti; } catch (e) {} this.nav(t); this.changed(t); });
-    on("did-navigate", e => { t.url = e.url; t.error = null; t.fav = null; this.nav(t); History.add(t); this.changed(t); this.save(); });
-    on("did-navigate-in-page", e => { if (!e.isMainFrame) return; t.url = e.url; this.nav(t); History.add(t); this.changed(t); this.save(); });
+    on("did-stop-loading", () => { t.loading = false; try { const ti = wv.getTitle(); if (ti && !/^https?:\/\//.test(ti)) t.title = ti; } catch (e) {} this.nav(t); this.changed(t); Pass.scan(t); });
+    on("did-navigate", e => { if (hostOf(e.url) !== hostOf(t.url)) { t.logins = null; t.pw = 0; } t.url = e.url; t.error = null; t.fav = null; this.nav(t); History.add(t); this.changed(t); this.save(); });
+    on("did-navigate-in-page", e => { if (!e.isMainFrame) return; t.url = e.url; this.nav(t); History.add(t); this.changed(t); this.save(); setTimeout(() => Pass.scan(t), 400); });
+    // Anmeldung abgeschickt (Meldung aus PW_SCAN, siehe 500-passwoerter.js)
+    on("console-message", e => { const m = e.message || ""; if (m.startsWith(PW_TOKEN)) { try { Pass.captured(t, JSON.parse(m.slice(PW_TOKEN.length))); } catch (er) {} } });
     on("page-title-updated", e => { t.title = e.title || hostOf(t.url); History.title(t); this.changed(t); this.save(); });
     on("page-favicon-updated", e => { t.fav = (e.favicons || []).find(f => /^https?:|^data:image\//.test(f)) || null; History.title(t); Bookmarks.touch(t); this.changed(t); });
     on("did-fail-load", e => {
@@ -43,11 +45,12 @@ const Tabs = {
     on("update-target-url", e => { if (t === this.cur) App.status(e.url); });
     on("found-in-page", e => Find.result(t, e.result));
     on("context-menu", e => Ctx.page(t, e.params));
-    on("media-started-playing", () => { t.audible = true; this.render(); });
-    on("media-paused", () => { t.audible = false; this.render(); });
+    on("media-started-playing", () => { t.audible = true; this.renderOne(t); });
+    on("media-paused", () => { t.audible = false; this.renderOne(t); });
+    on("close", () => this.close(t.id));   // Seite ruft window.close() auf
     on("enter-html-full-screen", () => document.body.classList.add("fullscreen"));
     on("leave-html-full-screen", () => document.body.classList.remove("fullscreen"));
-    on("focus", () => { Suggest.hide(); App.closeMenus(); });
+    on("focus", () => { Suggest.hide(); StSuggest.hide(); App.closeMenus(); });
     $("views").appendChild(wv);
     return wv;
   },
@@ -72,17 +75,22 @@ const Tabs = {
     this.cur = t;
     if (prev && prev !== t) { Find.close(prev); if (prev.el) prev.el.classList.add("off"); }
     if (t.el) t.el.classList.remove("off");
-    this.render(); App.syncBar(); App.syncView();
+    this.render(); App.syncBar(); App.syncView(); Pass.sync();
     if (!t.url) setTimeout(() => $("stInput").focus(), 0);
     else if (t.el && document.activeElement !== $("addr")) setTimeout(() => t.el.focus(), 0);
   },
-  close(id) {
+  close(id, byMouse) {
     const t = this.get(id); if (!t) return;
     const i = this.list.indexOf(t);
     if (t.url) { this.closed.push({ url: t.url, title: t.title, index: i }); if (this.closed.length > 25) this.closed.shift(); }
+    this.lastClose = Date.now();
+    // letzter Tab: kein leeres Fenster, sondern wieder die Startseite
+    if (this.list.length === 1) { this.cur = t; this.home(); Find.close(t); this.render(); setTimeout(() => $("stInput").focus(), 0); return; }
+    // mit der Maus geschlossen: Breite der Tabs festhalten, damit das nächste ✕ unter dem Mauszeiger liegt (wie in Chrome)
+    if (byMouse) { const el = $("tabs").querySelector('[data-id="' + t.id + '"]'); if (el) this.fixW = el.getBoundingClientRect().width; }
     this.list.splice(i, 1);
     if (t.el) t.el.remove();
-    if (!this.list.length) { this.create(""); return; }
+    t.el = null;
     if (this.cur === t) {
       // wie Chrome: zum Tab, aus dem er geöffnet wurde, sonst rechts daneben
       const op = t.opener && this.get(t.opener);
@@ -117,20 +125,25 @@ const Tabs = {
     this.renderOne(t);
     if (t === this.cur) { App.syncBar(); App.syncView(); }
   },
+  iconHtml(t) { return t.loading ? '<span class="spin"></span>' : !t.url ? '<span class="fav"><img src="core/assets/librario.svg" alt=""></span>' : '<span class="fav">' + favHtml(t.fav, t.url) + "</span>"; },
   html(t) {
-    const icon = t.loading ? '<span class="spin"></span>' : !t.url ? '<span class="fav"><img src="core/assets/librario.svg" alt=""></span>' : '<span class="fav">' + favHtml(t.fav, t.url) + "</span>";
-    return icon + '<span class="tt">' + esc(t.title || t.url || "Neuer Tab") + "</span>" + (t.audible ? '<span class="snd">🔊</span>' : "") + '<button class="x" title="Tab schließen (Strg+W)">✕</button>';
+    return '<span class="ic">' + this.iconHtml(t) + '</span><span class="tt">' + esc(t.title || t.url || "Neuer Tab") + '</span><span class="snd"' + (t.audible ? "" : " hidden") + '>🔊</span><button class="x" title="Tab schließen (Strg+W)">✕</button>';
   },
+  // nur Symbol und Titel ändern: der ✕-Knopf bleibt dasselbe Element, sonst geht ein Klick darauf verloren, während die Seite lädt
   renderOne(t) {
     const el = $("tabs").querySelector('[data-id="' + t.id + '"]');
-    if (!el) return this.render();
-    el.innerHTML = this.html(t); el.title = (t.title || "") + (t.url ? "\n" + t.url : "");
+    if (!el) return;
+    const ic = this.iconHtml(t), title = t.title || t.url || "Neuer Tab";
+    if (el._ic !== ic) { el._ic = ic; el.querySelector(".ic").innerHTML = ic; }
+    if (el.querySelector(".tt").textContent !== title) el.querySelector(".tt").textContent = title;
+    el.querySelector(".snd").hidden = !t.audible;
+    el.title = (t.title || "") + (t.url ? "\n" + t.url : "");
     if (t === this.cur) document.title = (t.title || "Neuer Tab") + " – Librario";
   },
   render() {
     const box = $("tabs");
-    box.innerHTML = this.list.map(t => '<div class="tab' + (t === this.cur ? " on" : "") + '" role="tab" draggable="true" data-id="' + t.id + '">' + this.html(t) + "</div>").join("");
-    box.querySelectorAll(".tab").forEach(el => { const t = this.get(+el.dataset.id); el.title = (t.title || "") + (t.url ? "\n" + t.url : ""); });
+    box.innerHTML = this.list.map(t => '<div class="tab' + (t === this.cur ? " on" : "") + '" role="tab" draggable="true" data-id="' + t.id + '"' + (this.fixW ? ' style="flex:0 0 ' + this.fixW + 'px"' : "") + ">" + this.html(t) + "</div>").join("");
+    box.querySelectorAll(".tab").forEach(el => { const t = this.get(+el.dataset.id); el._ic = this.iconHtml(t); el.title = (t.title || "") + (t.url ? "\n" + t.url : ""); });
     const w = box.clientWidth / Math.max(1, this.list.length);
     box.querySelectorAll(".tab").forEach(el => el.classList.toggle("narrow", w < 78));
     if (this.cur) document.title = (this.cur.title || "Neuer Tab") + " – Librario";
@@ -149,14 +162,22 @@ const Tabs = {
 /* Tab-Leiste: klicken, mittlere Maustaste schließt, ziehen sortiert */
 (() => {
   const box = $("tabs");
+  let downX = null;   // Tab, auf dessen ✕ die Maus gedrückt wurde
   box.addEventListener("mousedown", e => {
     const el = e.target.closest(".tab"); if (!el) return;
-    if (e.button === 1) { e.preventDefault(); Tabs.close(+el.dataset.id); return; }
-    if (e.button === 0 && !e.target.closest(".x")) Tabs.select(+el.dataset.id);
+    if (e.button === 1) { e.preventDefault(); Tabs.close(+el.dataset.id, true); return; }
+    // ✕: kein Ziehen starten, schließen beim Loslassen
+    if (e.target.closest(".x")) { e.preventDefault(); downX = e.button === 0 ? +el.dataset.id : null; return; }
+    if (e.button === 0) Tabs.select(+el.dataset.id);
   });
-  box.addEventListener("click", e => { const x = e.target.closest(".x"); if (x) Tabs.close(+x.closest(".tab").dataset.id); });
+  box.addEventListener("mouseup", e => {
+    const id = downX; downX = null;
+    const x = e.target.closest(".x");
+    if (id != null && e.button === 0 && x && +x.closest(".tab").dataset.id === id) Tabs.close(id, true);
+  });
+  // Maus verlässt die Tab-Leiste: Tabs wieder auf volle Breite
+  $("strip").addEventListener("mouseleave", () => { if (Tabs.fixW) { Tabs.fixW = 0; Tabs.render(); } });
   box.addEventListener("contextmenu", e => { const el = e.target.closest(".tab"); if (el) { e.preventDefault(); Ctx.tab(Tabs.get(+el.dataset.id), e.clientX, e.clientY); } });
-  box.addEventListener("dblclick", e => { if (!e.target.closest(".tab")) Tabs.create(""); });
   let drag = null;
   box.addEventListener("dragstart", e => { const el = e.target.closest(".tab"); if (!el) return; drag = +el.dataset.id; e.dataTransfer.effectAllowed = "move";
     const t = Tabs.get(drag); if (t && t.url) e.dataTransfer.setData("text/uri-list", t.url); });
@@ -167,7 +188,8 @@ const Tabs = {
     Tabs.move(drag, to); drag = null;
   });
   box.addEventListener("dragend", () => { drag = null; box.querySelectorAll(".drag-over").forEach(x => x.classList.remove("drag-over")); });
-  $("strip").addEventListener("dblclick", e => { if (e.target.classList.contains("drag")) Tabs.create(""); });
+  // Doppelklick auf die freie Fläche: neuer Tab (nicht direkt nach dem Schließen, sonst wird aus schnellem ✕-Klicken ein neuer Tab)
+  $("strip").addEventListener("dblclick", e => { if (e.target.classList.contains("drag") && Date.now() - (Tabs.lastClose || 0) > 800) Tabs.create(""); });
   window.addEventListener("resize", () => Tabs.render());
 })();
 

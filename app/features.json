@@ -1,7 +1,7 @@
 {
   "app": "Librario",
   "requires": {
-    "hub": "2.8.0"
+    "hub": "2.9.0"
   },
   "features": [
     {
@@ -19,10 +19,32 @@
       "desc": "Wohin Dateien aus dem Internet gespeichert werden.",
       "default": "fragen",
       "choices": [
-        { "id": "fragen", "name": "Jedes Mal fragen", "desc": "Bei jedem Download wählst du den Ordner im Projektordner oder einen anderen Ort. Der zuletzt gewählte Ordner ist schon ausgewählt.",
-          "preview": { "bg": "#ffffff", "bar": "#e6f4fd", "side": "#f5f9fd", "text": "#c9ccd8", "accent": "#0ea5e9", "round": true } },
-        { "id": "direkt", "name": "Direkt in den Projektordner", "desc": "Ohne Rückfrage in den zuletzt gewählten Ordner im Projektordner. Im Download-Fenster lässt sich jede Datei danach noch verschieben.",
-          "preview": { "bg": "#ffffff", "bar": "#efe6fd", "side": "#f8f5fd", "text": "#c9ccd8", "accent": "#a855f7", "round": true } }
+        {
+          "id": "fragen",
+          "name": "Jedes Mal fragen",
+          "desc": "Bei jedem Download wählst du den Ordner im Projektordner oder einen anderen Ort. Der zuletzt gewählte Ordner ist schon ausgewählt.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e6f4fd",
+            "side": "#f5f9fd",
+            "text": "#c9ccd8",
+            "accent": "#0ea5e9",
+            "round": true
+          }
+        },
+        {
+          "id": "direkt",
+          "name": "Direkt in den Projektordner",
+          "desc": "Ohne Rückfrage in den zuletzt gewählten Ordner im Projektordner. Im Download-Fenster lässt sich jede Datei danach noch verschieben.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#efe6fd",
+            "side": "#f8f5fd",
+            "text": "#c9ccd8",
+            "accent": "#a855f7",
+            "round": true
+          }
+        }
       ]
     },
     {
@@ -31,11 +53,92 @@
       "desc": "Was in der Adresszeile kein Link ist, wird hier gesucht.",
       "default": "duckduckgo",
       "choices": [
-        { "id": "duckduckgo", "name": "DuckDuckGo", "preview": { "bg": "#ffffff", "bar": "#fde8e1", "side": "#fdf6f3", "text": "#c9ccd8", "accent": "#de5833" } },
-        { "id": "google", "name": "Google", "preview": { "bg": "#ffffff", "bar": "#e8f0fe", "side": "#f6f9fe", "text": "#c9ccd8", "accent": "#4285f4" } },
-        { "id": "ecosia", "name": "Ecosia", "preview": { "bg": "#ffffff", "bar": "#e5f5ea", "side": "#f4fbf6", "text": "#c9ccd8", "accent": "#36a854" } },
-        { "id": "startpage", "name": "Startpage", "preview": { "bg": "#ffffff", "bar": "#e7eafb", "side": "#f5f6fd", "text": "#c9ccd8", "accent": "#6573ff" } },
-        { "id": "bing", "name": "Bing", "preview": { "bg": "#ffffff", "bar": "#e1f3f8", "side": "#f3fafc", "text": "#c9ccd8", "accent": "#0c8484" } }
+        {
+          "id": "duckduckgo",
+          "name": "DuckDuckGo",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#fde8e1",
+            "side": "#fdf6f3",
+            "text": "#c9ccd8",
+            "accent": "#de5833"
+          }
+        },
+        {
+          "id": "google",
+          "name": "Google",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e8f0fe",
+            "side": "#f6f9fe",
+            "text": "#c9ccd8",
+            "accent": "#4285f4"
+          }
+        },
+        {
+          "id": "ecosia",
+          "name": "Ecosia",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e5f5ea",
+            "side": "#f4fbf6",
+            "text": "#c9ccd8",
+            "accent": "#36a854"
+          }
+        },
+        {
+          "id": "startpage",
+          "name": "Startpage",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e7eafb",
+            "side": "#f5f6fd",
+            "text": "#c9ccd8",
+            "accent": "#6573ff"
+          }
+        },
+        {
+          "id": "bing",
+          "name": "Bing",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e1f3f8",
+            "side": "#f3fafc",
+            "text": "#c9ccd8",
+            "accent": "#0c8484"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vorschlaege",
+      "title": "Suchvorschläge",
+      "desc": "Während du tippst, schlägt die Suchmaschine passende Suchen vor. Dafür geht das Getippte an die Suchmaschine.",
+      "default": "an",
+      "choices": [
+        {
+          "id": "an",
+          "name": "An",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e6f4fd",
+            "side": "#f5f9fd",
+            "text": "#c9ccd8",
+            "accent": "#0ea5e9"
+          }
+        },
+        {
+          "id": "aus",
+          "name": "Aus",
+          "desc": "Nur Vorschläge aus Lesezeichen und Verlauf, nichts geht beim Tippen ins Internet.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#eef0f5",
+            "side": "#f7f8fb",
+            "text": "#c9ccd8",
+            "accent": "#6c7189"
+          }
+        }
       ]
     },
     {
@@ -44,10 +147,60 @@
       "desc": "Wo Links aus Skriva, Diaplot, Codia und Assemblix aufgehen.",
       "default": "librario",
       "choices": [
-        { "id": "librario", "name": "In Librario", "desc": "Als neuer Tab in Librario, ohne das Fenster zu wechseln.",
-          "preview": { "bg": "#ffffff", "bar": "#e6f4fd", "side": "#f5f9fd", "text": "#c9ccd8", "accent": "#0ea5e9" } },
-        { "id": "extern", "name": "Im normalen Browser", "desc": "Im Browser, der in Windows eingestellt ist.",
-          "preview": { "bg": "#ffffff", "bar": "#eef0f5", "side": "#f7f8fb", "text": "#c9ccd8", "accent": "#6c7189" } }
+        {
+          "id": "librario",
+          "name": "In Librario",
+          "desc": "Als neuer Tab in Librario, ohne das Fenster zu wechseln.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e6f4fd",
+            "side": "#f5f9fd",
+            "text": "#c9ccd8",
+            "accent": "#0ea5e9"
+          }
+        },
+        {
+          "id": "extern",
+          "name": "Im normalen Browser",
+          "desc": "Im Browser, der in Windows eingestellt ist.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#eef0f5",
+            "side": "#f7f8fb",
+            "text": "#c9ccd8",
+            "accent": "#6c7189"
+          }
+        }
+      ]
+    },
+    {
+      "id": "markieren",
+      "title": "„Im Internet suchen“ in anderen Apps",
+      "desc": "Markierst du in Skriva, Codia, Diaplot oder Assemblix Text, erscheint darunter ein Knopf, der die Suche in Librario öffnet.",
+      "default": "an",
+      "choices": [
+        {
+          "id": "an",
+          "name": "An",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#e6f4fd",
+            "side": "#f5f9fd",
+            "text": "#c9ccd8",
+            "accent": "#0ea5e9"
+          }
+        },
+        {
+          "id": "aus",
+          "name": "Aus",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#eef0f5",
+            "side": "#f7f8fb",
+            "text": "#c9ccd8",
+            "accent": "#6c7189"
+          }
+        }
       ]
     },
     {
@@ -56,9 +209,40 @@
       "desc": "Hell, dunkel oder automatisch wie in Windows eingestellt.",
       "default": "system",
       "choices": [
-        { "id": "hell", "name": "Hell", "preview": { "bg": "#ffffff", "bar": "#f1f3f8", "side": "#f7f8fb", "text": "#c9ccd8", "accent": "#0ea5e9" } },
-        { "id": "dunkel", "name": "Dunkel", "preview": { "bg": "#16181f", "bar": "#20232c", "side": "#1b1e26", "text": "#4c5266", "accent": "#38bdf8" } },
-        { "id": "system", "name": "Automatisch", "desc": "Folgt der Einstellung von Windows.", "preview": { "bg": "#ffffff", "bar": "#20232c", "side": "#1b1e26", "text": "#9aa0b4", "accent": "#0ea5e9" } }
+        {
+          "id": "hell",
+          "name": "Hell",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f1f3f8",
+            "side": "#f7f8fb",
+            "text": "#c9ccd8",
+            "accent": "#0ea5e9"
+          }
+        },
+        {
+          "id": "dunkel",
+          "name": "Dunkel",
+          "preview": {
+            "bg": "#16181f",
+            "bar": "#20232c",
+            "side": "#1b1e26",
+            "text": "#4c5266",
+            "accent": "#38bdf8"
+          }
+        },
+        {
+          "id": "system",
+          "name": "Automatisch",
+          "desc": "Folgt der Einstellung von Windows.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#20232c",
+            "side": "#1b1e26",
+            "text": "#9aa0b4",
+            "accent": "#0ea5e9"
+          }
+        }
       ]
     }
   ]

@@ -55,7 +55,7 @@ function ask(title, fields, okLabel, opts = {}) {
 
 /* Einstellungen aus dem HUB (App-Einstellungen), ohne HUB im Browser gespeichert */
 const Opt = {
-  o: { downloads: "fragen", suche: "duckduckgo", links: "librario", design: "system" }, listeners: [],
+  o: { downloads: "fragen", suche: "duckduckgo", vorschlaege: "an", links: "librario", markieren: "an", design: "system" }, listeners: [],
   get dark() { return this.o.design === "dunkel" || this.o.design === "system" && matchMedia("(prefers-color-scheme: dark)").matches; },
   init() {
     let o = null;
@@ -67,7 +67,7 @@ const Opt = {
   set(o) {
     o = o || {};
     const pick = (k, list) => list.includes(o[k]) ? o[k] : this.o[k];
-    this.o = { downloads: pick("downloads", ["fragen", "direkt"]), suche: pick("suche", Object.keys(ENGINES)), links: pick("links", ["librario", "extern"]), design: pick("design", ["hell", "dunkel", "system"]) };
+    this.o = { downloads: pick("downloads", ["fragen", "direkt"]), suche: pick("suche", Object.keys(ENGINES)), vorschlaege: pick("vorschlaege", ["an", "aus"]), markieren: pick("markieren", ["an", "aus"]), links: pick("links", ["librario", "extern"]), design: pick("design", ["hell", "dunkel", "system"]) };
     if (!HubApp) prefs.set("options", this.o);
     this.apply();
   },
