@@ -86,8 +86,6 @@ const Tabs = {
     this.lastClose = Date.now();
     // letzter Tab: kein leeres Fenster, sondern wieder die Startseite
     if (this.list.length === 1) { this.cur = t; this.home(); Find.close(t); this.render(); setTimeout(() => $("stInput").focus(), 0); return; }
-    // mit der Maus geschlossen: Breite der Tabs festhalten, damit das nächste ✕ unter dem Mauszeiger liegt (wie in Chrome)
-    if (byMouse) { const el = $("tabs").querySelector('[data-id="' + t.id + '"]'); if (el) this.fixW = el.getBoundingClientRect().width; }
     this.list.splice(i, 1);
     if (t.el) t.el.remove();
     t.el = null;
@@ -142,7 +140,7 @@ const Tabs = {
   },
   render() {
     const box = $("tabs");
-    box.innerHTML = this.list.map(t => '<div class="tab' + (t === this.cur ? " on" : "") + '" role="tab" draggable="true" data-id="' + t.id + '"' + (this.fixW ? ' style="flex:0 0 ' + this.fixW + 'px"' : "") + ">" + this.html(t) + "</div>").join("");
+    box.innerHTML = this.list.map(t => '<div class="tab' + (t === this.cur ? " on" : "") + '" role="tab" draggable="true" data-id="' + t.id + '"' + ">" + this.html(t) + "</div>").join("");
     box.querySelectorAll(".tab").forEach(el => { const t = this.get(+el.dataset.id); el._ic = this.iconHtml(t); el.title = (t.title || "") + (t.url ? "\n" + t.url : ""); });
     const w = box.clientWidth / Math.max(1, this.list.length);
     box.querySelectorAll(".tab").forEach(el => el.classList.toggle("narrow", w < 78));
@@ -175,8 +173,7 @@ const Tabs = {
     const x = e.target.closest(".x");
     if (id != null && e.button === 0 && x && +x.closest(".tab").dataset.id === id) Tabs.close(id, true);
   });
-  // Maus verlässt die Tab-Leiste: Tabs wieder auf volle Breite
-  $("strip").addEventListener("mouseleave", () => { if (Tabs.fixW) { Tabs.fixW = 0; Tabs.render(); } });
+
   box.addEventListener("contextmenu", e => { const el = e.target.closest(".tab"); if (el) { e.preventDefault(); Ctx.tab(Tabs.get(+el.dataset.id), e.clientX, e.clientY); } });
   let drag = null;
   box.addEventListener("dragstart", e => { const el = e.target.closest(".tab"); if (!el) return; drag = +el.dataset.id; e.dataTransfer.effectAllowed = "move";
