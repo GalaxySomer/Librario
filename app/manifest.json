@@ -1,16 +1,16 @@
 {
  "schema": 1,
  "app": "Librario",
- "version": "1.0.0",
+ "version": "1.1.0",
  "date": "2026-12-07",
  "repo": "GalaxySomer/Librario",
  "branch": "main",
  "hub": {
-  "latest": "2.8.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.8.0"
+  "latest": "2.9.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.9.0"
  },
  "requires": {
-  "hub": "2.8.0"
+  "hub": "2.9.0"
  },
  "settings": [
   {
@@ -111,6 +111,37 @@
    ]
   },
   {
+   "id": "vorschlaege",
+   "title": "Suchvorschläge",
+   "desc": "Während du tippst, schlägt die Suchmaschine passende Suchen vor. Dafür geht das Getippte an die Suchmaschine.",
+   "default": "an",
+   "choices": [
+    {
+     "id": "an",
+     "name": "An",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e6f4fd",
+      "side": "#f5f9fd",
+      "text": "#c9ccd8",
+      "accent": "#0ea5e9"
+     }
+    },
+    {
+     "id": "aus",
+     "name": "Aus",
+     "desc": "Nur Vorschläge aus Lesezeichen und Verlauf, nichts geht beim Tippen ins Internet.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#eef0f5",
+      "side": "#f7f8fb",
+      "text": "#c9ccd8",
+      "accent": "#6c7189"
+     }
+    }
+   ]
+  },
+  {
    "id": "links",
    "title": "Links aus anderen Apps",
    "desc": "Wo Links aus Skriva, Diaplot, Codia und Assemblix aufgehen.",
@@ -132,6 +163,36 @@
      "id": "extern",
      "name": "Im normalen Browser",
      "desc": "Im Browser, der in Windows eingestellt ist.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#eef0f5",
+      "side": "#f7f8fb",
+      "text": "#c9ccd8",
+      "accent": "#6c7189"
+     }
+    }
+   ]
+  },
+  {
+   "id": "markieren",
+   "title": "„Im Internet suchen“ in anderen Apps",
+   "desc": "Markierst du in Skriva, Codia, Diaplot oder Assemblix Text, erscheint darunter ein Knopf, der die Suche in Librario öffnet.",
+   "default": "an",
+   "choices": [
+    {
+     "id": "an",
+     "name": "An",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e6f4fd",
+      "side": "#f5f9fd",
+      "text": "#c9ccd8",
+      "accent": "#0ea5e9"
+     }
+    },
+    {
+     "id": "aus",
+     "name": "Aus",
      "preview": {
       "bg": "#ffffff",
       "bar": "#eef0f5",
@@ -193,9 +254,9 @@
    "icon": "◍",
    "desc": "Surfen in Tabs direkt im HUB: Adresszeile mit Suche, Lesezeichen, Verlauf, Suchen auf der Seite, Zoom und Startseite mit deinen Apps. Downloads landen auf Wunsch direkt im Projektordner – du wählst bei jedem Download den Unterordner, einen anderen Ort oder „Downloads“. Links aus Skriva, Codia und den anderen Apps öffnen sich in Librario.",
    "deps": [],
-   "version": "1.0.0",
-   "size": 158974,
-   "hash": "b60f46e8cf7514f2b8b45e35b589362a494d62cd552894f53121df272854519f"
+   "version": "1.0.1",
+   "size": 180834,
+   "hash": "927eea62b5766d66f47f557148d1cdbc13f51c09df313f331e9f19dc370c6f0b"
   }
  ],
  "files": [
@@ -203,36 +264,36 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 7855,
-   "sha256": "d417786ca7875a8074d497019443462258bf68167c2c44291bd51d1c3bec6303"
+   "size": 8447,
+   "sha256": "42631c1b880239c4f4f1cae8fc188e9a638ab7800801495a18f07f33865b649c"
   },
   {
    "path": "core/css/100-librario.css",
    "feature": "core",
    "type": "css",
-   "size": 22869,
-   "sha256": "ddcb09bdf64a3609ef45457c306ba0614da7685013cddaa1c0c096a59045c080"
+   "size": 24992,
+   "sha256": "cf0f2b7224c51a4499027e9a93d2246703227c603911b84706db5efc3555336b"
   },
   {
    "path": "core/js/100-basis.js",
    "feature": "core",
    "type": "js",
-   "size": 6046,
-   "sha256": "a37fe99a1ec9fed4b48c9ebe657a7254fc4f53b7902de3785896ecc97a7ba734"
+   "size": 6176,
+   "sha256": "43c57a3cbfb0547b57a3abf867b88bb1d395df8f3f21ce1e53808607064ed86c"
   },
   {
    "path": "core/js/200-tabs.js",
    "feature": "core",
    "type": "js",
-   "size": 14517,
-   "sha256": "d727d34160875275b05e40b681b4e4076748ac721f743c487a3c74b39490abf8"
+   "size": 16610,
+   "sha256": "811d16b11a2a44f9edc83a360d81b80e78c3231b4818faac640a2d0c13fcdc44"
   },
   {
    "path": "core/js/300-oberflaeche.js",
    "feature": "core",
    "type": "js",
-   "size": 22132,
-   "sha256": "01455a37232bef4a50533aad9b699226068de2d00009555f057fb465e2e3ab52"
+   "size": 24216,
+   "sha256": "245a644c3c8d8c74e3e9fb19326a7076af4fcc422bcbe22b9aeb37c69745558a"
   },
   {
    "path": "core/js/400-downloads.js",
@@ -242,11 +303,18 @@
    "sha256": "6c55b55c656d3bf9a15fafbadde75469e58c18065d3c4d31dc875cca14bf7120"
   },
   {
+   "path": "core/js/500-passwoerter.js",
+   "feature": "core",
+   "type": "js",
+   "size": 14162,
+   "sha256": "248c1cc71fe2dba1a8cfca0097d596dd813f7cc9817f4dae2eb4c78e610413ff"
+  },
+  {
    "path": "core/js/900-start.js",
    "feature": "core",
    "type": "js",
-   "size": 1558,
-   "sha256": "97307efc7f9e538e281a4d1a656b903c53a374786c6e247b1f2c5bce55523bb0"
+   "size": 2234,
+   "sha256": "e4f49710f5288a8f68485f4af633736d9c8e12a94125c3f83ab9c4a2ceb2f1e8"
   },
   {
    "path": "core/assets/librario.png",

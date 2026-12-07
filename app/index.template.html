@@ -24,8 +24,9 @@
     <span id="secure" title=""></span>
     <input id="addr" spellcheck="false" placeholder="Suchen oder Adresse eingeben">
     <span id="zoomChip" hidden title="Zoom zurücksetzen"></span>
+    <button type="button" class="key" id="btnKey" hidden title="Passwörter aus KeePassXC">🔑<i></i></button>
     <button type="button" class="star" id="btnStar" title="Lesezeichen (Strg+D)">☆</button>
-    <div id="suggest" hidden></div>
+    <div id="suggest" class="suggest" hidden></div>
   </form>
   <button class="folder-chip" id="btnFolder" title="Projektordner für Downloads"><span class="fc-ic">📁</span><span id="folderName">Kein Projektordner</span></button>
   <button class="ib dl-btn" id="btnDl" title="Downloads (Strg+J)"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" pathLength="100"/></svg><span class="badge" hidden></span></button>
@@ -55,10 +56,11 @@
 <div id="bmbar" hidden></div>
 
 <main id="views">
+  <div id="pwSave" hidden><span class="pw-ic">🔑</span><span id="pwSaveText"></span><span class="spacer"></span><button class="btn sm primary" id="pwSaveOk">Speichern</button><button class="btn sm" id="pwSaveNo">Nicht jetzt</button><button class="lnk" id="pwSaveNever">Nie für diese Seite</button></div>
   <section id="start" hidden>
     <div class="st-in">
       <div class="st-brand"><img src="core/assets/librario.svg" alt=""><span>Librario</span></div>
-      <form id="stSearch" autocomplete="off"><span class="st-ic"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></span><input id="stInput" spellcheck="false" placeholder="Im Internet suchen oder Adresse eingeben"><span class="st-engine" id="stEngine"></span></form>
+      <form id="stSearch" autocomplete="off"><span class="st-ic"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></span><input id="stInput" spellcheck="false" placeholder="Im Internet suchen oder Adresse eingeben"><span class="st-engine" id="stEngine"></span><div id="stSuggest" class="suggest" hidden></div></form>
       <div class="st-sec" id="stAppsSec"><div class="st-h">Deine Apps</div><div class="st-apps" id="stApps"></div></div>
       <div class="st-sec"><div class="st-h">Schnellzugriff<span class="spacer"></span><button class="lnk" id="stAddQuick">＋ Hinzufügen</button></div><div class="st-quick" id="stQuick"></div></div>
       <div class="st-sec" id="stDlSec" hidden><div class="st-h">Zuletzt heruntergeladen<span class="spacer"></span><button class="lnk" id="stDlAll">Alle Downloads</button></div><div class="st-dl" id="stDl"></div></div>
@@ -68,6 +70,9 @@
   <div id="findbar" hidden><input id="findIn" spellcheck="false" placeholder="Auf der Seite suchen"><span id="findCount"></span><button class="ib sm" id="findPrev" title="Vorheriger (Umschalt+Enter)">˄</button><button class="ib sm" id="findNext" title="Nächster (Enter)">˅</button><button class="ib sm" id="findClose" title="Schließen (Esc)">✕</button></div>
   <div id="status" hidden></div>
 </main>
+
+<!-- Passwörter (KeePassXC) -->
+<div id="passPop" class="pop pass" hidden><div id="passBody"></div></div>
 
 <!-- Downloads -->
 <div id="dlPanel" class="pop" hidden>
