@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Librario</title>
+<!--@STYLES-->
+</head>
+<body>
+<header id="strip">
+  <span id="hub-switcher"></span>
+  <img class="logo" src="core/assets/librario.svg" alt="" title="Librario">
+  <div id="tabs" role="tablist"></div>
+  <button class="ib newtab" id="btnNewTab" title="Neuer Tab (Strg+T)">＋</button>
+  <span class="drag"></span>
+</header>
+
+<nav id="bar">
+  <button class="ib" id="btnBack" title="Zurück (Alt+←)" disabled><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="ib" id="btnFwd" title="Vor (Alt+→)" disabled><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+  <button class="ib" id="btnReload" title="Neu laden (F5)"><svg class="i-re" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg><svg class="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  <button class="ib" id="btnHome" title="Startseite (Alt+Pos1)"><svg viewBox="0 0 16 16"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3v-3.5h2V13h3V6.5"/></svg></button>
+  <form id="omni" autocomplete="off">
+    <span id="secure" title=""></span>
+    <input id="addr" spellcheck="false" placeholder="Suchen oder Adresse eingeben">
+    <span id="zoomChip" hidden title="Zoom zurücksetzen"></span>
+    <button type="button" class="star" id="btnStar" title="Lesezeichen (Strg+D)">☆</button>
+    <div id="suggest" hidden></div>
+  </form>
+  <button class="folder-chip" id="btnFolder" title="Projektordner für Downloads"><span class="fc-ic">📁</span><span id="folderName">Kein Projektordner</span></button>
+  <button class="ib dl-btn" id="btnDl" title="Downloads (Strg+J)"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" pathLength="100"/></svg><span class="badge" hidden></span></button>
+  <div class="dd">
+    <button class="ib" id="btnMore" aria-haspopup="menu" title="Menü">⋯</button>
+    <div class="drop right" id="moreMenu" role="menu">
+      <button data-m="newtab"><span>＋</span>Neuer Tab<small>Strg+T</small></button>
+      <button data-m="reopen"><span>↶</span>Geschlossenen Tab öffnen<small>Strg+Umschalt+T</small></button>
+      <hr>
+      <button data-m="history"><span>🕘</span>Verlauf<small>Strg+H</small></button>
+      <button data-m="downloads"><span>⇩</span>Downloads<small>Strg+J</small></button>
+      <button data-m="bookmarks"><span>★</span>Lesezeichenleiste<small>Strg+Umschalt+B</small></button>
+      <hr>
+      <div class="zoomrow"><span>Zoom</span><button data-m="zoomout">−</button><b id="zoomVal">100 %</b><button data-m="zoomin">＋</button><button data-m="fullscreen" title="Vollbild (F11)">⛶</button></div>
+      <button data-m="find"><span>🔍</span>Auf der Seite suchen<small>Strg+F</small></button>
+      <button data-m="print"><span>🖨</span>Drucken …<small>Strg+P</small></button>
+      <button data-m="external"><span>↗</span>Im normalen Browser öffnen</button>
+      <button data-m="devtools"><span>⚒</span>Entwicklertools<small>F12</small></button>
+      <hr>
+      <button data-m="folder"><span>📁</span>Projektordner wählen …</button>
+      <button data-m="clear"><span>🧹</span>Browserdaten löschen …</button>
+      <button data-m="settings"><span>⚙</span>Einstellungen …</button>
+    </div>
+  </div>
+</nav>
+
+<div id="bmbar" hidden></div>
+
+<main id="views">
+  <section id="start" hidden>
+    <div class="st-in">
+      <div class="st-brand"><img src="core/assets/librario.svg" alt=""><span>Librario</span></div>
+      <form id="stSearch" autocomplete="off"><span class="st-ic"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></span><input id="stInput" spellcheck="false" placeholder="Im Internet suchen oder Adresse eingeben"><span class="st-engine" id="stEngine"></span></form>
+      <div class="st-sec" id="stAppsSec"><div class="st-h">Deine Apps</div><div class="st-apps" id="stApps"></div></div>
+      <div class="st-sec"><div class="st-h">Schnellzugriff<span class="spacer"></span><button class="lnk" id="stAddQuick">＋ Hinzufügen</button></div><div class="st-quick" id="stQuick"></div></div>
+      <div class="st-sec" id="stDlSec" hidden><div class="st-h">Zuletzt heruntergeladen<span class="spacer"></span><button class="lnk" id="stDlAll">Alle Downloads</button></div><div class="st-dl" id="stDl"></div></div>
+    </div>
+  </section>
+  <div id="fail" hidden><div class="fail-in"><div class="fail-ic">⚠</div><b id="failTitle">Seite nicht erreichbar</b><p id="failText"></p><button class="btn primary" id="failRetry">Erneut versuchen</button></div></div>
+  <div id="findbar" hidden><input id="findIn" spellcheck="false" placeholder="Auf der Seite suchen"><span id="findCount"></span><button class="ib sm" id="findPrev" title="Vorheriger (Umschalt+Enter)">˄</button><button class="ib sm" id="findNext" title="Nächster (Enter)">˅</button><button class="ib sm" id="findClose" title="Schließen (Esc)">✕</button></div>
+  <div id="status" hidden></div>
+</main>
+
+<!-- Downloads -->
+<div id="dlPanel" class="pop" hidden>
+  <div class="pop-h"><b>Downloads</b><span class="spacer"></span><button class="lnk" id="dlClear" title="Fertige aus der Liste entfernen">Liste leeren</button></div>
+  <div id="dlList"></div>
+  <div class="pop-f"><span id="dlWhere" class="small"></span><button class="lnk" id="dlMode"></button></div>
+</div>
+
+<!-- Speichern unter: Ordner im Projektordner wählen -->
+<div id="saveDlg" class="modal" hidden>
+  <form class="sv-box" id="svForm">
+    <div class="sv-h"><span class="sv-ic" id="svIcon">⇩</span><div class="sv-t"><b>Download speichern</b><span class="small" id="svFrom"></span></div><div class="sv-prog"><i id="svBar"></i></div></div>
+    <label class="sv-f">Dateiname<input class="in" id="svName" spellcheck="false"></label>
+    <div class="sv-where">
+      <div class="sv-sub"><span>Speichern in <b id="svRootName">Projektordner</b></span><span class="spacer"></span><button type="button" class="lnk" id="svNewDir">＋ Neuer Ordner</button></div>
+      <div id="svTree"></div>
+      <div id="svNoRoot" hidden><p>Es ist noch kein Projektordner ausgewählt.</p><button type="button" class="btn" id="svPickRoot">📁 Projektordner wählen …</button></div>
+      <div class="sv-path small" id="svPath"></div>
+    </div>
+    <label class="sv-chk"><input type="checkbox" id="svDirect"> Nicht mehr fragen, immer direkt in diesen Ordner</label>
+    <div class="sv-acts">
+      <button type="button" class="btn" id="svOther" title="Beliebigen Ort auf dem PC wählen">Anderer Ort …</button>
+      <button type="button" class="btn" id="svDownloads" title="In den Windows-Ordner „Downloads“">In „Downloads“</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="svCancel">Abbrechen</button>
+      <button class="btn primary" id="svOk">Speichern</button>
+    </div>
+  </form>
+</div>
+
+<!-- Verlauf -->
+<div id="histDlg" class="modal" hidden>
+  <div class="hi-box">
+    <div class="hi-h"><b>Verlauf</b><input class="in" id="hiSearch" placeholder="Verlauf durchsuchen" spellcheck="false"><span class="spacer"></span><button class="btn sm danger" id="hiClear">Alles löschen</button><button class="ib" id="hiClose" title="Schließen">✕</button></div>
+    <div id="hiList"></div>
+  </div>
+</div>
+
+<div id="ctx" class="drop menu" hidden></div>
+<div id="dlg" hidden><form class="dlg-box" id="dlgBox"><b id="dlgTitle"></b><div id="dlgBody"></div><div class="dlg-acts"><button type="button" class="btn" id="dlgCancel">Abbrechen</button><button class="btn primary" id="dlgOk">OK</button></div></form></div>
+<div id="toast"></div>
+<!--@DATA-->
+<!--@SCRIPTS-->
+</body>
+</html>

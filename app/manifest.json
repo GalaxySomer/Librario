@@ -1,0 +1,266 @@
+{
+ "schema": 1,
+ "app": "Librario",
+ "version": "1.0.0",
+ "date": "2026-12-07",
+ "repo": "GalaxySomer/Librario",
+ "branch": "main",
+ "hub": {
+  "latest": "2.8.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.8.0"
+ },
+ "requires": {
+  "hub": "2.8.0"
+ },
+ "settings": [
+  {
+   "id": "downloads",
+   "title": "Downloads",
+   "desc": "Wohin Dateien aus dem Internet gespeichert werden.",
+   "default": "fragen",
+   "choices": [
+    {
+     "id": "fragen",
+     "name": "Jedes Mal fragen",
+     "desc": "Bei jedem Download wählst du den Ordner im Projektordner oder einen anderen Ort. Der zuletzt gewählte Ordner ist schon ausgewählt.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e6f4fd",
+      "side": "#f5f9fd",
+      "text": "#c9ccd8",
+      "accent": "#0ea5e9",
+      "round": true
+     }
+    },
+    {
+     "id": "direkt",
+     "name": "Direkt in den Projektordner",
+     "desc": "Ohne Rückfrage in den zuletzt gewählten Ordner im Projektordner. Im Download-Fenster lässt sich jede Datei danach noch verschieben.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#efe6fd",
+      "side": "#f8f5fd",
+      "text": "#c9ccd8",
+      "accent": "#a855f7",
+      "round": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "suche",
+   "title": "Suchmaschine",
+   "desc": "Was in der Adresszeile kein Link ist, wird hier gesucht.",
+   "default": "duckduckgo",
+   "choices": [
+    {
+     "id": "duckduckgo",
+     "name": "DuckDuckGo",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#fde8e1",
+      "side": "#fdf6f3",
+      "text": "#c9ccd8",
+      "accent": "#de5833"
+     }
+    },
+    {
+     "id": "google",
+     "name": "Google",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e8f0fe",
+      "side": "#f6f9fe",
+      "text": "#c9ccd8",
+      "accent": "#4285f4"
+     }
+    },
+    {
+     "id": "ecosia",
+     "name": "Ecosia",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e5f5ea",
+      "side": "#f4fbf6",
+      "text": "#c9ccd8",
+      "accent": "#36a854"
+     }
+    },
+    {
+     "id": "startpage",
+     "name": "Startpage",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e7eafb",
+      "side": "#f5f6fd",
+      "text": "#c9ccd8",
+      "accent": "#6573ff"
+     }
+    },
+    {
+     "id": "bing",
+     "name": "Bing",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e1f3f8",
+      "side": "#f3fafc",
+      "text": "#c9ccd8",
+      "accent": "#0c8484"
+     }
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "title": "Links aus anderen Apps",
+   "desc": "Wo Links aus Skriva, Diaplot, Codia und Assemblix aufgehen.",
+   "default": "librario",
+   "choices": [
+    {
+     "id": "librario",
+     "name": "In Librario",
+     "desc": "Als neuer Tab in Librario, ohne das Fenster zu wechseln.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#e6f4fd",
+      "side": "#f5f9fd",
+      "text": "#c9ccd8",
+      "accent": "#0ea5e9"
+     }
+    },
+    {
+     "id": "extern",
+     "name": "Im normalen Browser",
+     "desc": "Im Browser, der in Windows eingestellt ist.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#eef0f5",
+      "side": "#f7f8fb",
+      "text": "#c9ccd8",
+      "accent": "#6c7189"
+     }
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Farben",
+   "desc": "Hell, dunkel oder automatisch wie in Windows eingestellt.",
+   "default": "system",
+   "choices": [
+    {
+     "id": "hell",
+     "name": "Hell",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f1f3f8",
+      "side": "#f7f8fb",
+      "text": "#c9ccd8",
+      "accent": "#0ea5e9"
+     }
+    },
+    {
+     "id": "dunkel",
+     "name": "Dunkel",
+     "preview": {
+      "bg": "#16181f",
+      "bar": "#20232c",
+      "side": "#1b1e26",
+      "text": "#4c5266",
+      "accent": "#38bdf8"
+     }
+    },
+    {
+     "id": "system",
+     "name": "Automatisch",
+     "desc": "Folgt der Einstellung von Windows.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#20232c",
+      "side": "#1b1e26",
+      "text": "#9aa0b4",
+      "accent": "#0ea5e9"
+     }
+    }
+   ]
+  }
+ ],
+ "features": [
+  {
+   "id": "core",
+   "name": "Browser",
+   "required": true,
+   "icon": "◍",
+   "desc": "Surfen in Tabs direkt im HUB: Adresszeile mit Suche, Lesezeichen, Verlauf, Suchen auf der Seite, Zoom und Startseite mit deinen Apps. Downloads landen auf Wunsch direkt im Projektordner – du wählst bei jedem Download den Unterordner, einen anderen Ort oder „Downloads“. Links aus Skriva, Codia und den anderen Apps öffnen sich in Librario.",
+   "deps": [],
+   "version": "1.0.0",
+   "size": 158974,
+   "hash": "b60f46e8cf7514f2b8b45e35b589362a494d62cd552894f53121df272854519f"
+  }
+ ],
+ "files": [
+  {
+   "path": "index.template.html",
+   "feature": "core",
+   "type": "template",
+   "size": 7855,
+   "sha256": "d417786ca7875a8074d497019443462258bf68167c2c44291bd51d1c3bec6303"
+  },
+  {
+   "path": "core/css/100-librario.css",
+   "feature": "core",
+   "type": "css",
+   "size": 22869,
+   "sha256": "ddcb09bdf64a3609ef45457c306ba0614da7685013cddaa1c0c096a59045c080"
+  },
+  {
+   "path": "core/js/100-basis.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6046,
+   "sha256": "a37fe99a1ec9fed4b48c9ebe657a7254fc4f53b7902de3785896ecc97a7ba734"
+  },
+  {
+   "path": "core/js/200-tabs.js",
+   "feature": "core",
+   "type": "js",
+   "size": 14517,
+   "sha256": "d727d34160875275b05e40b681b4e4076748ac721f743c487a3c74b39490abf8"
+  },
+  {
+   "path": "core/js/300-oberflaeche.js",
+   "feature": "core",
+   "type": "js",
+   "size": 22132,
+   "sha256": "01455a37232bef4a50533aad9b699226068de2d00009555f057fb465e2e3ab52"
+  },
+  {
+   "path": "core/js/400-downloads.js",
+   "feature": "core",
+   "type": "js",
+   "size": 16645,
+   "sha256": "6c55b55c656d3bf9a15fafbadde75469e58c18065d3c4d31dc875cca14bf7120"
+  },
+  {
+   "path": "core/js/900-start.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1558,
+   "sha256": "97307efc7f9e538e281a4d1a656b903c53a374786c6e247b1f2c5bce55523bb0"
+  },
+  {
+   "path": "core/assets/librario.png",
+   "feature": "core",
+   "type": "asset",
+   "size": 66621,
+   "sha256": "9d1e604ffe1498224abfd1396fa26f63fb9310e6b6a5a0bbaa1a880b205369a1"
+  },
+  {
+   "path": "core/assets/librario.svg",
+   "feature": "core",
+   "type": "asset",
+   "size": 731,
+   "sha256": "694a06bc66a277de7405cd431e1d074dca0ada91e4c67985aabaf428dee18b08"
+  }
+ ]
+}
