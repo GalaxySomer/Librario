@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Librario",
- "version": "1.1.1",
- "date": "2026-12-07",
+ "version": "1.2.0",
+ "date": "2026-12-09",
  "repo": "GalaxySomer/Librario",
  "branch": "main",
  "hub": {
-  "latest": "2.9.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.9.0"
+  "latest": "2.10.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.10.0"
  },
  "requires": {
   "hub": "2.9.0"
@@ -254,9 +254,9 @@
    "icon": "◍",
    "desc": "Surfen in Tabs direkt im HUB: Adresszeile mit Suche, Lesezeichen, Verlauf, Suchen auf der Seite, Zoom und Startseite mit deinen Apps. Downloads landen auf Wunsch direkt im Projektordner – du wählst bei jedem Download den Unterordner, einen anderen Ort oder „Downloads“. Links aus Skriva, Codia und den anderen Apps öffnen sich in Librario.",
    "deps": [],
-   "version": "1.0.2",
-   "size": 180338,
-   "hash": "8ccdd886cdbe1558858b15644bf8b155a78147174fa2641351f6b4b693b9be84"
+   "version": "1.0.4",
+   "size": 183048,
+   "hash": "e1a9bd13a41adf24fb621d347bc52ba22ed64bc65f5e800a54d6936584d628a0"
   }
  ],
  "files": [
@@ -264,36 +264,36 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 8447,
-   "sha256": "42631c1b880239c4f4f1cae8fc188e9a638ab7800801495a18f07f33865b649c"
+   "size": 8726,
+   "sha256": "505b54e07d2f9eff278b6349422e95ec2b2fc9c4fb15959bed4c0716d40092a8"
   },
   {
    "path": "core/css/100-librario.css",
    "feature": "core",
    "type": "css",
-   "size": 24992,
-   "sha256": "cf0f2b7224c51a4499027e9a93d2246703227c603911b84706db5efc3555336b"
+   "size": 26020,
+   "sha256": "0e7c4216071dac5383a845bf7ee550fed56835131fbca2d563654562be93ef2e"
   },
   {
    "path": "core/js/100-basis.js",
    "feature": "core",
    "type": "js",
-   "size": 6176,
-   "sha256": "43c57a3cbfb0547b57a3abf867b88bb1d395df8f3f21ce1e53808607064ed86c"
+   "size": 6427,
+   "sha256": "99d01d4dfef60d08303b0d7ed25913c1f383faa9064b2639947ddaed07c3aa52"
   },
   {
    "path": "core/js/200-tabs.js",
    "feature": "core",
    "type": "js",
-   "size": 16114,
-   "sha256": "ae85aff01d9cbeab7696c9c989c072b119c3c54040dbb45e12931278caa856e8"
+   "size": 16162,
+   "sha256": "0e151b4548f7f0c447c78f66dc4879729a55e562e3c55bcc77b66431d60e97b2"
   },
   {
    "path": "core/js/300-oberflaeche.js",
    "feature": "core",
    "type": "js",
-   "size": 24216,
-   "sha256": "245a644c3c8d8c74e3e9fb19326a7076af4fcc422bcbe22b9aeb37c69745558a"
+   "size": 24310,
+   "sha256": "9b322944894b59eaf1b256c91b51bb773a2f185bfbd7e00d5da7f0cc7fd77822"
   },
   {
    "path": "core/js/400-downloads.js",
@@ -313,8 +313,8 @@
    "path": "core/js/900-start.js",
    "feature": "core",
    "type": "js",
-   "size": 2234,
-   "sha256": "e4f49710f5288a8f68485f4af633736d9c8e12a94125c3f83ab9c4a2ceb2f1e8"
+   "size": 3244,
+   "sha256": "a98209d2a54d3c314c956df031481e543507e8c9d96d40f8fe517aa2762cedd0"
   },
   {
    "path": "core/assets/librario.png",

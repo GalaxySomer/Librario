@@ -147,9 +147,9 @@ const Tabs = {
     if (this.cur) document.title = (this.cur.title || "Neuer Tab") + " – Librario";
   },
   // offene Tabs merken (beim nächsten Start wieder da)
-  save: (() => { let t = 0; return function () { clearTimeout(t); t = setTimeout(() => prefs.set("session", { tabs: Tabs.list.filter(x => x.url).map(x => ({ url: x.url, title: x.title, zoom: x.zoom || 0 })), cur: Tabs.list.filter(x => x.url).indexOf(Tabs.cur) }), 300); }; })(),
+  save: (() => { let t = 0; return function () { clearTimeout(t); t = setTimeout(() => prefs.set(SIDE ? "session-side" : "session", { tabs: Tabs.list.filter(x => x.url).map(x => ({ url: x.url, title: x.title, zoom: x.zoom || 0 })), cur: Tabs.list.filter(x => x.url).indexOf(Tabs.cur) }), 300); }; })(),
   restore() {
-    const s = prefs.get("session", null);
+    const s = prefs.get(SIDE ? "session-side" : "session", null);
     if (!DESKTOP || !s || !Array.isArray(s.tabs) || !s.tabs.length) return false;
     s.tabs.slice(0, 40).forEach(x => { const t = this.create(x.url, { active: false }); t.title = x.title || t.title; t.zoom = x.zoom || 0; });
     this.select(this.list[Math.max(0, Math.min(s.cur, this.list.length - 1))].id);
