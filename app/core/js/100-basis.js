@@ -13,6 +13,10 @@ const HubFile = window.hubFile || null;
 const HubNav = window.hubNav || null;
 const Native = window.mitschriftenNative || null;
 const DESKTOP = !!HubWeb;
+// Librario daneben (HUB ab 2.10.0): läuft als Spalte rechts in einer anderen App
+const HubSide = window.hubSide || null;
+const SIDE = !!(HubSide && HubSide.host);
+const SIDE_NAME = SIDE ? new URLSearchParams(location.search).get("side") || "" : "";
 
 let toastT = 0;
 function toast(t, ms) {

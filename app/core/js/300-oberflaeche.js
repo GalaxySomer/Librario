@@ -206,6 +206,7 @@ $("moreMenu").onclick = e => {
 function onKey(k) {
   const key = k.key.length === 1 ? k.key.toLowerCase() : k.key, t = Tabs.cur;
   if (k.ctrl && !k.alt) {
+    if (key === "l" && k.shift && SIDE) return HubSide.close(), true;   // daneben schließen
     if (key === "t" && k.shift) return Tabs.reopen(), true;
     if (key === "t" || key === "n") return Tabs.create(""), true;
     if (key === "w") return t && Tabs.close(t.id), true;

@@ -226,3 +226,18 @@ body.fullscreen { grid-template-rows: 0 0 0 minmax(0, 1fr); } body.fullscreen #s
 .pp-who { flex: 1; min-width: 0; display: flex; flex-direction: column; } .pp-who b, .pp-who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pp-who small { color: var(--muted); font-size: 11.5px; }
 #pwSave { position: absolute; top: 0; left: 0; right: 0; z-index: 9; display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--accent-soft); border-bottom: 1px solid var(--line); color: var(--text); animation: pin .15s ease-out; }
 #pwSave .pw-ic { font-size: 16px; }
+
+/* Librario daneben (Spalte in einer anderen App) */
+.side-only { display: none !important; }
+body.side .side-only { display: inline-flex !important; }
+body.side #strip .logo, body.side #bmbar, body.side #folderName { display: none !important; }
+body.side #strip { padding-left: 10px; }
+body.side #strip > .side-only { align-self: center; }
+body.side { box-shadow: inset 1px 0 0 var(--line); }
+body.side #sideGrip { display: block !important; position: fixed; left: 0; top: 0; bottom: 0; width: 6px; z-index: 9000; cursor: col-resize; }
+body.side #sideGrip:hover, body.side.grip-drag #sideGrip { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+body.grip-drag, body.grip-drag * { user-select: none; cursor: col-resize !important; }
+body.grip-drag webview { pointer-events: none; }
+/* feste Zeilen: auch ohne Lesezeichenleiste bekommt die Seite den ganzen Platz */
+#strip { grid-row: 1; } #bar { grid-row: 2; } #bmbar { grid-row: 3; } #views { grid-row: 4; }
+body.side #strip > #hub-switcher { display: none; }

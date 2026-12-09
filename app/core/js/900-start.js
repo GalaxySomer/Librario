@@ -36,3 +36,19 @@
 })();
 // für automatische Tests
 window.__librario = { Tabs, App, Downloads, SaveDlg, Folder, Bookmarks, History, Opt, Start, Pass, Suggest };
+
+/* ================= Daneben: Librario als Spalte in einer anderen App ================= */
+if (SIDE) {
+  document.body.classList.add("side");
+  document.title = "Librario daneben";
+  $("btnSideClose").title = "Daneben schließen (Strg+Umschalt+L)" + (SIDE_NAME ? " – zurück zu " + SIDE_NAME : "");
+  $("btnSideClose").onclick = () => HubSide.close();
+  $("btnPop").onclick = () => HubSide.popout(Tabs.cur && Tabs.cur.url ? Tabs.cur.url : "");
+  // Breite mit der Maus am linken Rand
+  const grip = $("sideGrip");
+  let drag = false;
+  grip.addEventListener("pointerdown", e => { e.preventDefault(); drag = true; grip.setPointerCapture(e.pointerId); document.body.classList.add("grip-drag"); });
+  grip.addEventListener("pointermove", e => { if (drag) HubSide.width(e.screenX); });
+  const end = e => { if (!drag) return; drag = false; document.body.classList.remove("grip-drag"); HubSide.width(e.screenX, true); };
+  grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
+}
