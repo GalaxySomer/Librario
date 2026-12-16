@@ -1,0 +1,62 @@
+/* ================= KI-Assistent (Feature „ki“, gleiche Datei in allen Apps) ================= */
+:root { --ki-w: 400px; }
+.ki-btn { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; margin: 0 4px; border: 0; border-radius: 99px; cursor: pointer;
+  font: 600 12.5px "Segoe UI", system-ui, -apple-system, sans-serif; color: #fff; background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 2px 8px rgba(139, 92, 246, .3); vertical-align: middle; flex: none; }
+.ki-btn:hover { filter: brightness(1.08); }
+.ki-btn.on { box-shadow: 0 0 0 3px rgba(139, 92, 246, .35); }
+.ki-btn.ki-float { position: fixed; left: 14px; bottom: 14px; z-index: 2147482000; height: 38px; padding: 0 14px; }
+.ki-panel { position: fixed; top: 0; right: var(--ki-side, 0px); bottom: 0; width: var(--ki-w); max-width: 100vw; z-index: 2147482500; display: flex; flex-direction: column;
+  --kb: #ffffff; --kt: #1d2433; --km: #6b7385; --kl: #e3e6ee; --ks: #f3f4f8; --ka: #7c3aed; --kas: #ede9fe; --kok: #e8f6ec; --kokt: #1f7a3c; --ker: #fbe9e9; --kert: #b42323;
+  background: var(--kb); color: var(--kt); border-left: 1px solid var(--kl); box-shadow: -12px 0 40px rgba(15, 23, 42, .14); font: 14px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+.ki-panel[hidden] { display: none; }
+.ki-panel.ki-dark { --kb: #181c24; --kt: #e6e9f0; --km: #9aa3b5; --kl: #2c3240; --ks: #222835; --ka: #a78bfa; --kas: #2e2648; --kok: #17321f; --kokt: #7ddc98; --ker: #3a1c1c; --kert: #ff9b9b; }
+.ki-panel * { box-sizing: border-box; }
+.ki-panel button, .ki-panel select, .ki-panel input, .ki-panel textarea { font: inherit; color: inherit; }
+.ki-panel button { cursor: pointer; border: 1px solid var(--kl); background: var(--ks); border-radius: 8px; padding: 3px 10px; }
+.ki-panel button:hover { border-color: var(--ka); }
+.ki-resize { position: absolute; left: -4px; top: 0; bottom: 0; width: 8px; cursor: ew-resize; }
+.ki-head { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--kl); }
+.ki-who { color: var(--km); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ki-sp { flex: 1; }
+.ki-panel .ki-hb { border-color: transparent; background: transparent; padding: 2px 8px; }
+.ki-panel .ki-hb:hover { background: var(--kas); border-color: transparent; }
+.ki-set { padding: 10px 12px; border-bottom: 1px solid var(--kl); background: var(--ks); display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.ki-set[hidden] { display: none; }
+.ki-set p { margin: 0; color: var(--km); } .ki-set a { color: var(--ka); }
+.ki-set label { display: flex; flex-direction: column; gap: 3px; color: var(--km); }
+.ki-set input, .ki-set select { padding: 5px 8px; border: 1px solid var(--kl); border-radius: 7px; background: var(--kb); }
+.ki-row { display: flex; gap: 6px; justify-content: flex-end; }
+.ki-panel .ki-primary, .ki-panel .ki-send { background: var(--ka); border-color: var(--ka); color: #fff; }
+.ki-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ki-msg { max-width: 92%; font-size: 14px; }
+.ki-txt > :first-child { margin-top: 0; } .ki-txt > :last-child { margin-bottom: 0; }
+.ki-txt p { margin: 0 0 6px; } .ki-txt ul, .ki-txt ol { margin: 4px 0 6px; padding-left: 20px; } .ki-txt h4 { font-size: 14.5px; margin: 8px 0 4px; }
+.ki-txt pre { background: var(--kb); border: 1px solid var(--kl); border-radius: 7px; padding: 6px 8px; overflow-x: auto; font-size: 12.5px; white-space: pre; }
+.ki-txt code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+.ki-user { align-self: flex-end; background: var(--ka); color: #fff; padding: 7px 11px; border-radius: 13px 13px 3px 13px; white-space: pre-wrap; }
+.ki-ai { align-self: flex-start; background: var(--ks); padding: 8px 11px; border-radius: 13px 13px 13px 3px; }
+.ki-acts { display: flex; gap: 4px; margin-top: 6px; } .ki-acts button { font-size: 12px; padding: 1px 8px; }
+.ki-info { align-self: center; color: var(--km); font-size: 12.5px; text-align: center; max-width: 100%; }
+.ki-wait { align-self: flex-start; color: var(--km); font-size: 13px; font-style: italic; }
+.ki-wait .ki-txt::after { content: ""; display: inline-block; width: 1em; animation: kiDots 1.2s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
+@keyframes kiDots { 0% { width: 0; } 100% { width: 1em; } }
+.ki-err { align-self: stretch; max-width: 100%; background: var(--ker); color: var(--kert); padding: 7px 10px; border-radius: 8px; font-size: 13px; white-space: pre-wrap; }
+.ki-act { align-self: stretch; max-width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--kok); color: var(--kokt); padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+.ki-act button { font-size: 12px; padding: 1px 8px; flex: none; }
+.ki-bar { border-top: 1px solid var(--kl); padding: 7px 10px 2px; font-size: 12.5px; }
+.ki-bar label { display: flex; align-items: center; gap: 6px; color: var(--km); }
+.ki-lv { font-size: 12.5px; padding: 2px 6px; border: 1px solid var(--kl); border-radius: 6px; background: var(--kb); }
+.ki-note { color: var(--km); margin-top: 3px; font-size: 12px; }
+.ki-in { display: flex; gap: 6px; padding: 8px 10px 10px; align-items: flex-end; }
+.ki-in textarea { flex: 1; resize: none; border: 1px solid var(--kl); border-radius: 9px; padding: 7px 9px; max-height: 180px; outline: none; background: var(--kb); line-height: 1.4; }
+.ki-in textarea:focus { border-color: var(--ka); }
+.ki-panel .ki-send { min-width: 70px; padding: 6px 10px; }
+/* Platz schaffen: die ganze App wird schmaler, solange das Fenster offen ist (wie bei „Librario daneben“ im HUB).
+   transform macht body zum Bezugsrahmen auch für position: fixed (Menüs, Dialoge der App); das KI-Fenster selbst hängt an <html>. */
+html.ki-open { overflow: hidden !important; }
+html.ki-open body { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; right: calc(var(--ki-w) + var(--ki-side, 0px)) !important;
+  width: auto !important; height: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; transform: translateZ(0); }
+@media (max-width: 760px) { html.ki-open body { right: var(--ki-side, 0px) !important; } }
+/* kurz aufleuchten, was die KI geändert hat (Apps setzen die Klasse) */
+.ki-flash { animation: kiFlash 1.8s ease-out; }
+@keyframes kiFlash { 0% { background-color: rgba(250, 204, 21, .45); } 100% { background-color: transparent; } }

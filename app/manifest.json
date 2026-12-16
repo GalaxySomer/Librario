@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Librario",
- "version": "1.2.0",
- "date": "2026-12-09",
+ "version": "1.3.0",
+ "date": "2026-12-16",
  "repo": "GalaxySomer/Librario",
  "branch": "main",
  "hub": {
@@ -257,6 +257,21 @@
    "version": "1.0.4",
    "size": 183048,
    "hash": "e1a9bd13a41adf24fb621d347bc52ba22ed64bc65f5e800a54d6936584d628a0"
+  },
+  {
+   "id": "ki",
+   "name": "KI-Assistent",
+   "icon": "✨",
+   "optional": true,
+   "requires": {
+    "hub": "2.11.0"
+   },
+   "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, die geöffnete Seite lesen, Tabs und Lesezeichen bedienen oder dazu alle Dateien im Projektordner. Sie fasst Seiten zusammen, erklärt sie, sucht für dich und öffnet Seiten.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.1",
+   "size": 46575,
+   "hash": "8b7e90eb30bd80f6de3f719e63a123b87023b67f9508a5c30bc68370dbd8ccee"
   }
  ],
  "files": [
@@ -273,6 +288,13 @@
    "type": "css",
    "size": 26020,
    "sha256": "0e7c4216071dac5383a845bf7ee550fed56835131fbca2d563654562be93ef2e"
+  },
+  {
+   "path": "features/ki/css/800-ki.css",
+   "feature": "ki",
+   "type": "css",
+   "size": 6556,
+   "sha256": "fc8a6f941d457a65ed4ea0e2859226b87938a503b3a2a10a78a6caecb220ae28"
   },
   {
    "path": "core/js/100-basis.js",
@@ -308,6 +330,20 @@
    "type": "js",
    "size": 14162,
    "sha256": "248c1cc71fe2dba1a8cfca0097d596dd813f7cc9817f4dae2eb4c78e610413ff"
+  },
+  {
+   "path": "features/ki/js/800-ki.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 33302,
+   "sha256": "9b26fd39b389d95091f181a09a2caf8ddc8f9db327b246803f33beb424285b39"
+  },
+  {
+   "path": "features/ki/js/810-ki-librario.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 6717,
+   "sha256": "7ff61f76e55595da4b050bcde1e0df8bcc86e2651dee19ccd8e58989dfdbfbce"
   },
   {
    "path": "core/js/900-start.js",
