@@ -10,6 +10,14 @@
       "required": true,
       "icon": "◍",
       "desc": "Surfen in Tabs direkt im HUB: Adresszeile mit Suche, Lesezeichen, Verlauf, Suchen auf der Seite, Zoom und Startseite mit deinen Apps. Downloads landen auf Wunsch direkt im Projektordner – du wählst bei jedem Download den Unterordner, einen anderen Ort oder „Downloads“. Links aus Skriva, Codia und den anderen Apps öffnen sich in Librario."
+    },
+    {
+      "id": "ki",
+      "name": "KI-Assistent",
+      "icon": "✨",
+      "optional": true,
+      "requires": { "hub": "2.11.0" },
+      "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, die geöffnete Seite lesen, Tabs und Lesezeichen bedienen oder dazu alle Dateien im Projektordner. Sie fasst Seiten zusammen, erklärt sie, sucht für dich und öffnet Seiten."
     }
   ],
   "settings": [
